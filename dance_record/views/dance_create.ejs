@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ダンス練習記録の追加</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>ダンス練習記録の追加</h1>
+
+    <p>新しい練習記録を登録します。</p>
+
+    <form action="/dance" method="POST">
+
+      <div class="form-group">
+        <label for="number">ナンバー名</label>
+        <input
+          type="text"
+          id="number"
+          name="number"
+          placeholder="例：HIPHOPナンバー"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="date">練習日</label>
+        <input
+          type="date"
+          id="date"
+          name="date"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="time">練習時間（分）</label>
+        <input
+          type="number"
+          id="time"
+          name="time"
+          min="1"
+          placeholder="例：120"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="progress">進捗（％）</label>
+        <input
+          type="number"
+          id="progress"
+          name="progress"
+          min="0"
+          max="100"
+          placeholder="例：70"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="memo">メモ</label>
+        <textarea
+          id="memo"
+          name="memo"
+          rows="4"
+          placeholder="例：サビの振りを復習した"
+        ></textarea>
+      </div>
+
+      <button type="submit" class="button">
+        登録する
+      </button>
+
+    </form>
+
+    <p>
+      <a href="/dance">一覧に戻る</a>
+    </p>
+
+  </div>
+
+</body>
+</html>

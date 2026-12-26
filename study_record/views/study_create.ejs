@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学習記録の追加</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>学習記録の追加</h1>
+
+    <p>新しく勉強した内容を登録します。</p>
+
+    <form action="/study" method="POST">
+
+      <div class="form-group">
+        <label for="date">学習日</label>
+        <input
+          type="date"
+          id="date"
+          name="date"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="subject">科目</label>
+        <input
+          type="text"
+          id="subject"
+          name="subject"
+          placeholder="例：数学"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="material">教材名</label>
+        <input
+          type="text"
+          id="material"
+          name="material"
+          placeholder="例：微分積分の教科書"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="time">学習時間（分）</label>
+        <input
+          type="number"
+          id="time"
+          name="time"
+          min="1"
+          placeholder="例：60"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="content">学習内容</label>
+        <textarea
+          id="content"
+          name="content"
+          rows="4"
+          placeholder="例：微分の基本問題を解いた"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="memo">メモ</label>
+        <textarea
+          id="memo"
+          name="memo"
+          rows="4"
+          placeholder="例：公式をもう一度復習したい"
+        ></textarea>
+      </div>
+
+      <button type="submit" class="button">
+        登録する
+      </button>
+
+    </form>
+
+    <p>
+      <a href="/study">一覧に戻る</a>
+    </p>
+
+  </div>
+
+</body>
+</html>

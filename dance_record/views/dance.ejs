@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ダンス練習記録一覧</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>ダンス練習記録管理システム</h1>
+
+    <p>ダンスの練習内容や進捗を記録するシステムです。</p>
+
+    <div class="summary">
+      <h2>合計練習時間</h2>
+      <p><strong><%= totalTime %> 分</strong></p>
+    </div>
+
+    <h2>練習記録一覧</h2>
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>ナンバー名</th>
+        <th>練習日</th>
+        <th>練習時間</th>
+        <th>進捗</th>
+        <th>詳細</th>
+      </tr>
+
+      <% records.forEach((record) => { %>
+        <tr>
+          <td><%= record.id %></td>
+          <td><%= record.number %></td>
+          <td><%= record.date %></td>
+          <td><%= record.time %> 分</td>
+
+          <td>
+            <progress
+              value="<%= record.progress %>"
+              max="100"
+            ></progress>
+            <%= record.progress %>％
+          </td>
+
+          <td>
+            <a href="/dance/<%= record.id %>">
+              詳細を見る
+            </a>
+          </td>
+        </tr>
+      <% }); %>
+    </table>
+
+    <p>
+      <a href="/dance/create" class="button">
+        ＋ 練習記録を追加
+      </a>
+    </p>
+
+  </div>
+
+</body>
+</html>

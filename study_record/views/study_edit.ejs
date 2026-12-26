@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学習記録の編集</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>学習記録の編集</h1>
+
+    <p>登録した学習記録を変更できます。</p>
+
+    <form action="/study/<%= record.id %>/update" method="POST">
+
+      <div class="form-group">
+        <label for="date">学習日</label>
+        <input
+          type="date"
+          id="date"
+          name="date"
+          value="<%= record.date %>"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="subject">科目</label>
+        <input
+          type="text"
+          id="subject"
+          name="subject"
+          value="<%= record.subject %>"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="material">教材名</label>
+        <input
+          type="text"
+          id="material"
+          name="material"
+          value="<%= record.material %>"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="time">学習時間（分）</label>
+        <input
+          type="number"
+          id="time"
+          name="time"
+          min="1"
+          value="<%= record.time %>"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="content">学習内容</label>
+        <textarea
+          id="content"
+          name="content"
+          rows="4"
+          required
+        ><%= record.content %></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="memo">メモ</label>
+        <textarea
+          id="memo"
+          name="memo"
+          rows="4"
+        ><%= record.memo %></textarea>
+      </div>
+
+      <button type="submit" class="button">
+        更新する
+      </button>
+
+    </form>
+
+    <p>
+      <a href="/study/<%= record.id %>">詳細に戻る</a>
+    </p>
+
+    <p>
+      <a href="/study">一覧に戻る</a>
+    </p>
+
+  </div>
+
+</body>
+</html>

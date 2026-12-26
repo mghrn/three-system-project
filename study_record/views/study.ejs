@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学習記録一覧</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>学習記録管理システム</h1>
+
+    <p>勉強した内容や時間を記録するシステムです。</p>
+
+    <div class="summary">
+      <h2>合計学習時間</h2>
+      <p><strong><%= totalTime %> 分</strong></p>
+    </div>
+
+    <h2>学習記録一覧</h2>
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>学習日</th>
+        <th>科目</th>
+        <th>教材</th>
+        <th>学習時間</th>
+        <th>詳細</th>
+      </tr>
+
+      <% records.forEach((record) => { %>
+        <tr>
+          <td><%= record.id %></td>
+          <td><%= record.date %></td>
+          <td><%= record.subject %></td>
+          <td><%= record.material %></td>
+          <td><%= record.time %> 分</td>
+          <td>
+            <a href="/study/<%= record.id %>">詳細を見る</a>
+          </td>
+        </tr>
+      <% }); %>
+    </table>
+
+    <p>
+      <a href="/study/create" class="button">＋ 学習記録を追加</a>
+    </p>
+
+  </div>
+
+</body>
+</html>

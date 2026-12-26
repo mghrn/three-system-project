@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ダンス練習記録の詳細</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>ダンス練習記録の詳細</h1>
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <td><%= record.id %></td>
+      </tr>
+
+      <tr>
+        <th>ナンバー名</th>
+        <td><%= record.number %></td>
+      </tr>
+
+      <tr>
+        <th>練習日</th>
+        <td><%= record.date %></td>
+      </tr>
+
+      <tr>
+        <th>練習時間</th>
+        <td><%= record.time %> 分</td>
+      </tr>
+
+      <tr>
+        <th>進捗</th>
+        <td><%= record.progress %>％</td>
+      </tr>
+
+      <tr>
+        <th>メモ</th>
+        <td><%= record.memo %></td>
+      </tr>
+    </table>
+
+    <p>
+      <a href="/dance/<%= record.id %>/edit" class="button">
+        編集する
+      </a>
+    </p>
+
+    <form
+      action="/dance/<%= record.id %>/delete"
+      method="POST"
+      onsubmit="return confirm('この練習記録を削除しますか？');"
+    >
+      <button type="submit" class="delete-button">
+        削除する
+      </button>
+    </form>
+
+    <p>
+      <a href="/dance">一覧に戻る</a>
+    </p>
+
+  </div>
+
+</body>
+</html>

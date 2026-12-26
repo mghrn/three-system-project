@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ダンス練習記録の編集</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>ダンス練習記録の編集</h1>
+
+    <p>登録した練習記録を変更できます。</p>
+
+    <form action="/dance/<%= record.id %>/update" method="POST">
+
+      <div class="form-group">
+        <label for="number">ナンバー名</label>
+        <input
+          type="text"
+          id="number"
+          name="number"
+          value="<%= record.number %>"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="date">練習日</label>
+        <input
+          type="date"
+          id="date"
+          name="date"
+          value="<%= record.date %>"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="time">練習時間（分）</label>
+        <input
+          type="number"
+          id="time"
+          name="time"
+          min="1"
+          value="<%= record.time %>"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="progress">進捗（％）</label>
+        <input
+          type="number"
+          id="progress"
+          name="progress"
+          min="0"
+          max="100"
+          value="<%= record.progress %>"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="memo">メモ</label>
+        <textarea
+          id="memo"
+          name="memo"
+          rows="4"
+        ><%= record.memo %></textarea>
+      </div>
+
+      <button type="submit" class="button">
+        更新する
+      </button>
+
+    </form>
+
+    <p>
+      <a href="/dance/<%= record.id %>">詳細に戻る</a>
+    </p>
+
+    <p>
+      <a href="/dance">一覧に戻る</a>
+    </p>
+
+  </div>
+
+</body>
+</html>
